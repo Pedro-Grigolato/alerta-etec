@@ -1,0 +1,12 @@
+-- Configuração do GIT
+git config --global user.name Pedro-Grigolato
+git config --global user.email gzpedrao16@gmail.com
+
+-- Criar o Projeto
+cd AlertaEtec
+npx expo start
+
+-- Alinhar dependências
+npm install 
+npx expo install --fix
+npx expo-doctor
