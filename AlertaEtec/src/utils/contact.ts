@@ -25,3 +25,31 @@ export const onlyDigits = (value:string) =>
     export function isValidBrazilianPhone(value : string) {
         return [10, 11].includes(onlyDigits(value).length);
     }
+
+    export function buildMessage(
+        name: string,
+        occurence: Ocurrence,
+        note: string
+    ) {
+        const student = name.trim() || 'Estudante';
+        const messages: Record<Ocurrence, string> = {
+            'Atraso no transporte': `Olá, sou ${student}, estudante da ETEC.` + 
+            'meu trasporte apresentou um imprevisto e poderei chegar atrasado.', 
+            'Problema no trajeto': `Olá, sou ${student}, estudante da ETEC.` +
+            'Tive um problema durante o trajeto e gostaria de avisar',
+            'Consulta médica': `Olá, sou ${student}, estudante da ETEC.` +
+            'Nãp irei comparecer a aula hoje, pois estou em consulta médica.',
+            'Problemas pessoais': `Olá, sou ${student}, estudante da ETEC.` +
+             'Não podere comparecer a aula hoje devido a problemas pessoai.',
+            'Outro': `Olá, sou ${student}, estudante da ETEC.` +
+            'Gostaria de comunicar uma ocorrência.'
+        };
+
+        return messages[occurence] +
+            (note.trim() ? `Obsservação: ${note.trim()}` : ''); 
+    }
+
+    export function smsUrl(phone: string, message: string) {
+        const separator = Platform.OS === 'ios' ? '&' : '?';
+        return `sms: ${onlyDigits(phone)}${separator}body=${encodeURIComponent(message)}`
+    }
