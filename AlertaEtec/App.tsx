@@ -33,7 +33,7 @@ const OCURRENCES: Occurrence[] = [
 export default function App() {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [occurrence, setOccurrence] = 
+  const [occurrence, setOccurrence] =
     useState<Occurrence>('Atraso no transporte');
   const [note, setNote] = useState('');
 
@@ -118,10 +118,10 @@ export default function App() {
             Você sempre confirma a ação.
           </Text>
         </View>
-        
+
         <View style={styles.card}>
           <Text style={styles.heading}>Dados para contato</Text>
-          
+
           <Text style={styles.label}>Nome do estudante</Text>
           <TextInput
             style={styles.input}
@@ -138,18 +138,173 @@ export default function App() {
             keyboardType='phone-pad'
             placeholder='(14) 99999-9999'
           />
-          
+
+          <Text style={styles.label}>Tipo de ocorrência</Text>
+          <View style={styles.chips}>
+            {OCURRENCES.map((item) => (
+              <ChoiceChip
+                key={item}
+                label={item}
+                selected={item === occurrence}
+                onPress={() => setOccurrence(item)}
+              />
+            ))}
+          </View>
+
+          <Text style={styles.label}>Observação</Text>
+          <TextInput
+            style={[styles.input, styles.textarea]}
+            value={note}
+            onChangeText={setNote}
+            multiline
+            maxLength={180}
+          />
+          <Text style={styles.counter}>{note.length}/180</Text>
         </View>
+
+        <View style={styles.preview}>
+          <Text style={styles.previewTitle}>Pré-visualização</Text>
+          <Text style={styles.previewText}>{message}</Text>
+        </View>
+
+        <Pressable style={styles.primary} onPress={confirmSms}>
+          <Text style={styles.primaryText}>Preparar SMS</Text>
+        </Pressable>
+
+        <Pressable style={styles.secondary} onPress={confirmCall}>
+          <Text style={styles.secondaryText}>Abrir discador</Text>
+        </Pressable>
+
       </ScrollView>
     </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  page: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#f1f5f9',
   },
+  content: {
+    paddingBottom: 30
+  },
+  hero: {
+    backgroundColor: '#082f49',
+    paddingTop: 58,
+    paddingHorizontal: 22,
+    paddingBottom: 34,
+    borderBottomLeftRadius: 30,
+    borderBottomRightRadius: 30,
+  }, 
+  brandEow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10, 
+  },
+
+  logo: {
+    backgroundColor: '#38bdf8',
+    color: '#082f49',
+    padding: 10,
+    borderRadius: 12,
+    fontWeight: '900',
+  },
+
+  brand: {
+    color: '#bae6fd',
+    fontWeight: '900',
+    letterSpacing: 1.3,
+  },
+
+  title: {
+    color: '#ffffff',
+    fontSize: 30,
+    lineHeight: 36,
+    fontWeight: '900',
+    marginTop: 24,
+  },
+  subtitle: {
+    color: '#cdebfa',
+    lineHeight: 22,
+    marginTop: 8,
+  },
+  card: {
+    margin: 16,
+    backgroundColor: '#ffffff',
+    borderRadius: 24,
+    padding: 20,
+    elevation: 3,
+  },
+  heading: {
+    fontSize: 19, 
+    fontWeight: '900', 
+    color: '#0f172a'
+  },
+  label: {
+    color: '#475569',
+    fontWeight: '800',
+    marginTop: 14,
+    marginBottom: 7,
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#cbd5e1',
+    backgroundColor: '#f8fafc',
+    borderRadius: 14,
+    padding: 13,
+    color: '#0f172a',
+  },
+  textarea: {
+    minHeight: 90,
+    textAlignVertical: 'top',
+  },
+  counter: {
+    textAlign: 'right',
+    color: '#94a3b8',
+  },
+  chips: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8
+  },
+  preview: {
+    marginHorizontal: 16,
+    marginBottom: 16,
+    padding: 18,
+    borderRadius: 20,
+    backgroundColor: '#e0f2fe',
+  },
+  previewTitle: {
+    color: '#075985',
+    fontWeight: '900'
+  },
+  previewText: {
+    color: '#0c4a68',
+    lineHeight: 21,
+    marginTop: 10
+  },
+  primnary: {
+    marginHorizontal: 16,
+    padding: 17,
+    borderRadius: 17,
+    backgroundColor: '#0284c7',
+    alignItems: 'center',
+  },
+  primaryText: {
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: '900',
+  },
+  secondary: {
+    margin: 16,
+    padding: 15,
+    borderRadius: 17,
+    borderWidth: 1,
+    borderColor: '#cbd5e1',
+    backgroundColor: '#ffffff',
+    alignItems: 'center',
+  },
+  secondaryText: {
+    color: '#075985', fontWeight: '900'
+  }
 });
